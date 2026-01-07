@@ -19,6 +19,7 @@ export default [
             '**/eslint.config.mjs',
             '**/.next/**',
             '**/.mypy_cache/**',
+            '**/tests/quality-gates/**',
         ],
     },
     ...configs.strictTypeChecked,

@@ -24,7 +24,7 @@ module.exports = {
       return []
     }
     return [
-      `stylelint --config config/.stylelintrc.json '${filteredFiles.join(' ')}' --fix`,
+      `stylelint --config config/stylelint.js '${filteredFiles.join(' ')}' --fix`,
       `prettier --config config/.prettierrc.js --write ${filteredFiles.join(' ')}`
     ]
   },
