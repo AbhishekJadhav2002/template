@@ -21,13 +21,13 @@ jobs:
           fetch-depth: 0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: "20"
           cache: "npm"
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: "pip"
@@ -79,7 +79,9 @@ jobs:
 
       - name: Validate Commit Messages
         if: matrix.check == 'commits'
-        run: npx commitlint --from=HEAD~10 --to=HEAD --verbose
+        run: |
+          git fetch --unshallow || true
+          npx commitlint --from=$(git rev-list --max-parents=0 HEAD | tail -1) --to=HEAD --verbose
 
   test:
     name: Tests
@@ -87,11 +89,11 @@ jobs:
     needs: quality-gates
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: "20"
           cache: "npm"
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: "pip"
@@ -108,7 +110,7 @@ jobs:
         run: pytest --cov --cov-report=xml
 
       - name: Upload Coverage
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v5
         with:
           files: ./coverage/coverage-final.json,./coverage.xml
 
@@ -118,7 +120,7 @@ jobs:
     needs: test
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: "20"
           cache: "npm"
