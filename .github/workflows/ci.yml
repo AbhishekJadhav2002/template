@@ -48,6 +48,7 @@ jobs:
           ruff format --check .
 
       - name: Install ShellCheck & shfmt
+        if: matrix.check == 'lint'
         run: sudo apt update && sudo apt install -y shellcheck shfmt
 
       - name: Run Linting
@@ -63,16 +64,12 @@ jobs:
         run: |
           npm audit --audit-level=moderate
           pip-audit
-          npm run security:secrets -- --github-actions
 
       - name: TruffleHog - Secrets Scan
-        id: trufflehog
-        if: always()
+        if: matrix.check == 'security'
         uses: trufflesecurity/trufflehog@main
         with:
-          base: ${{ github.event.repository.default_branch }}
-          head: HEAD
-          extra_args: --results=verified,unknown --config config/.trufflehog.yaml
+          extra_args: --results=verified,unknown --config config/.trufflehog.yaml --exclude-paths=config/.trufflehogignore --fail --github-actions
 
       - name: Run Type Check
         if: matrix.check == 'type-check'
