@@ -17,6 +17,8 @@ ignorePaths:
   - package-lock.json
   - pnpm-lock.yaml
   - yarn.lock
+  - tests/quality-gates/
+  - tests/quality-gates/**
 dictionaries:
   - typescript
   - node
