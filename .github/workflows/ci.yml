@@ -71,7 +71,7 @@ jobs:
         uses: trufflesecurity/trufflehog@main
         continue-on-error: true
         with:
-          extra_args: --results=verified,unknown --config config/.trufflehog.yaml --exclude-paths=config/.trufflehogignore --github-actions
+          extra_args: --results=verified,unknown --config config/.trufflehog.yaml --exclude-paths=config/.trufflehogignore
 
       - name: TruffleHog - Fail on Secrets
         if: steps.trufflehog.outcome == 'failure'
