@@ -67,7 +67,7 @@ jobs:
 
       - name: TruffleHog - Secrets Scan
         if: matrix.check == 'security'
-        uses: trufflesecurity/trufflehog@main
+        uses: trufflesecurity/trufflehog@v3.92.4
         with:
           extra_args: --results=verified,unknown --config config/.trufflehog.yaml --exclude-paths=config/.trufflehogignore --fail --github-actions
 
