@@ -1,5 +1,5 @@
 /** @type {import('stylelint').Config} */
-export default {
+module.exports = {
   extends: ['stylelint-config-standard-scss'],
   rules: {
     'selector-class-pattern': null,
@@ -19,13 +19,13 @@ export default {
     ]
   },
   ignoreFiles: [
-    '**/node_modules/**',
-    '**/.next/**',
-    '**/build/**',
-    '**/dist/**',
-    '**/.venv/**',
-    '**/venv/**',
-    '**/.mypy_cache/**',
-    '**/tests/quality-gates/**'
+    '../node_modules/**',
+    '../.next/**',
+    '../build/**',
+    '../dist/**',
+    '../.venv/**',
+    '../venv/**',
+    '../.mypy_cache/**',
+    '../tests/quality-gates/**'
   ]
 }
