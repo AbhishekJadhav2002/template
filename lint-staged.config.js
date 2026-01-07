@@ -59,5 +59,12 @@ module.exports = {
       `shfmt -w ${filteredFiles.join(' ')}`,
       `shellcheck ${filteredFiles.join(' ')}`
     ]
+  },
+  '*.txt': files => {
+    const filteredFiles = files.filter(testFileFilter)
+    if (filteredFiles.length === 0) {
+      return []
+    }
+    return [`cspell lint ${filteredFiles.join(' ')} --no-must-find-files --config cspell.config.yaml`]
   }
 }

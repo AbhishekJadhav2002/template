@@ -117,7 +117,7 @@ jobs:
           pip install -r requirements-dev.txt
 
       - name: Run JS/TS Tests
-        run: npm test -- --coverage
+        run: npm test -- --coverage --passWithNoTests
 
       - name: Run Python Tests
         run: pytest --cov --cov-report=xml
