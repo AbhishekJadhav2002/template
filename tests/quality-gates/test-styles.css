@@ -1,0 +1,40 @@
+/* This file contains CSS/SCSS linting errors */
+
+/* Missing space before brace */
+.container{
+  color: red;
+}
+
+/* Wrong indentation */
+.header {
+    color: blue;
+      font-size: 16px;
+}
+
+/* Unknown property */
+.unknown {
+  unknown-property: value;
+}
+
+/* Color format inconsistency */
+.colors {
+  color: #FFF;
+  background: #ffffff;
+  border-color: white;
+}
+
+/* Empty rule */
+.empty {
+}
+
+/* Duplicate property */
+.duplicate {
+  color: red;
+  color: blue;
+}
+
+/* No vendor prefixes without autoprefixer */
+.vendor {
+  -webkit-transform: rotate(45deg);
+  transform: rotate(45deg);
+}

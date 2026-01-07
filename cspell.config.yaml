@@ -1,0 +1,51 @@
+version: "0.2"
+language: en
+useGitignore: true
+gitignoreRoot: .gitignore
+ignorePaths:
+  - .vscode
+  - node_modules
+  - .venv
+  - venv
+  - dist
+  - build
+  - coverage
+  - .next
+  - .git
+  - "**/*.min.js"
+  - "**/*.min.css"
+  - package-lock.json
+  - pnpm-lock.yaml
+  - yarn.lock
+dictionaries:
+  - typescript
+  - node
+  - python
+  - bash
+  - css
+  - html
+  - json
+  - markdown
+  - yaml
+  - developer-defined
+  - packages
+words:
+  - __pycache__
+  - .venv
+  - apikey
+  - commitlint
+  - eslint
+  - nosecret
+  - pyproject
+  - pytest
+  - ruff
+  - stylelint
+  - tailwindcss
+  - winget
+dictionaryDefinitions:
+  - name: developer-defined
+    path: ./.cspell/developer.txt
+    addWords: true
+  - name: packages
+    path: ./.cspell/packages.txt
+    addWords: true

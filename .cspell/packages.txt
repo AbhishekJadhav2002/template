@@ -1,0 +1,7 @@
+# Packages specific words
+amannn
+ianvs
+koalaman
+pascalgn
+trufflehogignore
+trufflesecurity

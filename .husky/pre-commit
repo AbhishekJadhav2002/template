@@ -1,0 +1,4 @@
+#!/bin/sh
+npx lint-staged
+# Run trufflehog on the repo (not on a file list), fallback to npx if not found
+trufflehog git file://. --since-commit HEAD --results=verified,unknown --fail --trust-local-git-config --config config/.trufflehog.yaml

@@ -1,0 +1,3 @@
+fix: correct minor typos in code
+
+This fixes a few typos in the codebase.

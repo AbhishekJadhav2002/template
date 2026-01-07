@@ -1,0 +1,133 @@
+name: CI Pipeline
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-gates:
+    name: Quality Gates
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        check: [spell, format, lint, security, type-check, commits]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Dependencies
+        run: |
+          npm ci
+          pip install -r requirements-dev.txt
+
+      - name: Run Spell Check
+        if: matrix.check == 'spell'
+        run: npm run lint:spell
+
+      - name: Run Format Check
+        if: matrix.check == 'format'
+        run: |
+          npm run lint:format-check
+          ruff format --check .
+
+      - name: Install ShellCheck & shfmt
+        run: sudo apt update && sudo apt install -y shellcheck shfmt
+
+      - name: Run Linting
+        if: matrix.check == 'lint'
+        run: |
+          npm run lint:code
+          ruff check .
+          npm run lint:styles
+          shellcheck **/*.sh
+
+      - name: Run Security Checks
+        if: matrix.check == 'security'
+        run: |
+          npm audit --audit-level=moderate
+          pip-audit
+          npm run security:secrets -- --github-actions
+
+      - name: TruffleHog - Secrets Scan
+        id: trufflehog
+        if: always()
+        uses: trufflesecurity/trufflehog@main
+        with:
+          base: ${{ github.event.repository.default_branch }}
+          head: HEAD
+          extra_args: --results=verified,unknown --config config/.trufflehog.yaml
+
+      - name: Run Type Check
+        if: matrix.check == 'type-check'
+        run: |
+          npm run type-check
+          mypy .
+
+      - name: Validate Commit Messages
+        if: matrix.check == 'commits'
+        run: npx commitlint --from=HEAD~10 --to=HEAD --verbose
+
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    needs: quality-gates
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Dependencies
+        run: |
+          npm ci
+          pip install -r requirements-dev.txt
+
+      - name: Run JS/TS Tests
+        run: npm test -- --coverage
+
+      - name: Run Python Tests
+        run: pytest --cov --cov-report=xml
+
+      - name: Upload Coverage
+        uses: codecov/codecov-action@v4
+        with:
+          files: ./coverage/coverage-final.json,./coverage.xml
+
+  build:
+    name: Build Check
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build

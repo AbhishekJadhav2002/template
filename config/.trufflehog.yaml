@@ -1,0 +1,149 @@
+# TruffleHog v3 Configuration
+# https://docs.trufflesecurity.com/configuration-file-reference
+
+detectors:
+  # Generic API Key Detection
+  - name: generic-api-key
+    keywords:
+      - api
+      - key
+      - token
+      - secret
+      - auth
+    regex:
+      secret: |-
+        (?i)(?:api[_-]?key|apikey|api[_-]?token|auth[_-]?token|secret[_-]?key)[\s'"]*[:=][\s'"]*([a-zA-Z0-9_\-]{20,})
+    entropy: 3.5
+    exclude_regexes_match:
+      # Exclude test/example patterns
+      - |-
+        (?i)(?:test|mock|example|sample|dummy|fake|placeholder)
+      # Exclude common non-secret patterns
+      - |-
+        (?i)(?:YOUR_API_KEY|REPLACE_ME|INSERT_HERE|xxxxxxxx)
+      # Exclude documentation files
+      - |-
+        \.(?:md|txt|example)$
+      # Exclude common config file patterns
+      - |-
+        \.env\.example$
+    exclude_words:
+      - 'example'
+      - 'test'
+      - 'mock'
+      - 'sample'
+      - 'dummy'
+      - 'placeholder'
+      - 'fake'
+      - 'YOUR_API_KEY_HERE'
+      - 'REPLACE_WITH'
+
+  # Generic Password Detection
+  - name: generic-password
+    keywords:
+      - pass
+      - password
+      - pwd
+      - secret
+      - credential
+    regex:
+      secret: |-
+        (?i)[\w.-]{0,50}?(?:pass(?:wo?rd)?|pwd|credential|secret)[\s'"]*[:=][\s'"]*([a-zA-Z0-9!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]{8,})
+    validations:
+      secret:
+        contains_digit: true
+        contains_special_char: true
+    entropy: 3.0
+    exclude_regexes_match:
+      - |-
+        (?i)(?:test|mock|example|sample|dummy|fake|placeholder)
+      - |-
+        (?i)(?:password123|admin|root)
+      - |-
+        \.(?:md|txt|example)$
+    exclude_words:
+      - 'example'
+      - 'test'
+      - 'sample'
+      - 'password123'
+
+  # AWS Access Key
+  - name: aws-access-key
+    keywords:
+      - aws
+      - access
+      - key
+    regex:
+      secret: |-
+        (?i)(?:aws[_-]?access[_-]?key[_-]?id|AKIA)['":\s]*([A-Z0-9]{20})
+    exclude_regexes_match:
+      - |-
+        (?i)(?:test|mock|example|sample)
+      - |-
+        AKIAIOSFODNN7EXAMPLE
+    exclude_words:
+      - 'AKIAIOSFODNN7EXAMPLE'
+      - 'example'
+
+  # GitHub Token
+  - name: github-token
+    keywords:
+      - github
+      - token
+      - pat
+    regex:
+      secret: |-
+        (?i)(?:github[_-]?token|gh[ps]_[a-zA-Z0-9_]{36,})
+    entropy: 4.0
+    exclude_regexes_match:
+      - |-
+        (?i)(?:test|mock|example|sample)
+    exclude_words:
+      - 'example'
+      - 'test'
+
+  # Private Key Detection
+  - name: private-key
+    keywords:
+      - private
+      - key
+      - rsa
+      - ssh
+    regex:
+      secret: |-
+        -----BEGIN (?:RSA |EC |DSA |OPENSSH )?PRIVATE KEY-----
+    exclude_regexes_match:
+      - |-
+        (?i)(?:test|mock|example|sample)
+      - |-
+        \.(?:md|txt|example)$
+    exclude_words:
+      - 'example'
+      - 'test'
+
+  # Generic Secret Detection
+  - name: generic-secret
+    keywords:
+      - secret
+      - token
+      - credential
+    regex:
+      secret: |-
+        (?i)[\w.-]{0,50}?(?:secret|token|credential)[\s'"]*[:=][\s'"]*([a-zA-Z0-9_\-]{16,})
+    entropy: 3.5
+    exclude_regexes_match:
+      - |-
+        (?i)(?:test|mock|example|sample|dummy|fake|placeholder)
+      - |-
+        \.(?:md|txt|example|lock)$
+      - |-
+        node_modules/
+      - |-
+        (?:dist|build|coverage)/
+    exclude_words:
+      - 'example'
+      - 'test'
+      - 'mock'
+      - 'sample'
+      - 'dummy'
+      - 'placeholder'

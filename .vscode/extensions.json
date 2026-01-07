@@ -1,0 +1,12 @@
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "stylelint.vscode-stylelint",
+    "streetsidesoftware.code-spell-checker",
+    "charliermarsh.ruff",
+    "ms-python.python",
+    "timonwong.shellcheck",
+    "foxundermoon.shell-format"
+  ]
+}
