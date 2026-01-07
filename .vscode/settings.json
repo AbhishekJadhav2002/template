@@ -23,12 +23,7 @@
     "editor.defaultColorDecorators": "never"
   },
   "cSpell.enabled": true,
-  "eslint.validate": [
-    "javascript",
-    "typescript",
-    "javascriptreact",
-    "typescriptreact"
-  ],
+  "eslint.validate": ["javascript", "typescript", "javascriptreact", "typescriptreact"],
   "stylelint.validate": ["css", "scss"],
   "files.exclude": {
     "**/.git": true,

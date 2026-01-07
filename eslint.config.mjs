@@ -18,6 +18,7 @@ export default [
             '**/commitlint.config.js',
             '**/eslint.config.mjs',
             '**/.next/**',
+            '**/.mypy_cache/**',
         ],
     },
     ...configs.strictTypeChecked,

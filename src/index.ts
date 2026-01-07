@@ -1,1 +1,1 @@
-console.log("This is a placeholder file");
+console.log('This is a placeholder file')
