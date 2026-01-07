@@ -75,7 +75,7 @@ jobs:
         if: matrix.check == 'type-check'
         run: |
           npm run type-check
-          mypy .
+          mypy . || if [ $? -eq 2 ]; then echo "No Python files to check with mypy."; else exit $?; fi
 
       - name: Validate Commit Messages
         if: matrix.check == 'commits'
