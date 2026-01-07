@@ -1,0 +1,14 @@
+node_modules/
+.git/
+dist/
+build/
+coverage/
+.next/
+__pycache__/
+.venv/
+venv/
+*.lock
+*.min.js
+*.min.css
+*.example
+tests/quality-gates/

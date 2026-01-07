@@ -44,7 +44,7 @@ jobs:
       - name: Run Format Check
         if: matrix.check == 'format'
         run: |
-          npm run lint:format-check -- --ignore-path config/.prettierignore
+          npm run lint:format-check
           ruff format --check .
 
       - name: Install ShellCheck & shfmt
