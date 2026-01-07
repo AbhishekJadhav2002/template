@@ -47,9 +47,9 @@ jobs:
           npm run lint:format-check
           ruff format --check .
 
-      - name: Install ShellCheck & shfmt
+      - name: Install shfmt
         if: matrix.check == 'lint'
-        run: sudo apt update && sudo apt install -y shellcheck shfmt
+        run: sudo apt update && sudo apt install -y shfmt
 
       - name: Run Linting
         if: matrix.check == 'lint'
@@ -57,7 +57,12 @@ jobs:
           npm run lint:code
           ruff check .
           npm run lint:styles
-          shellcheck **/*.sh
+
+      - name: ShellCheck
+        if: matrix.check == 'lint'
+        uses: ludeeus/action-shellcheck@master
+        with:
+          ignore_paths: tests/quality-gates/ .husky/
 
       - name: Run Security Checks
         if: matrix.check == 'security'
