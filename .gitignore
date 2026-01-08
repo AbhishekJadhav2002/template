@@ -9,4 +9,5 @@ dist/
 build/
 *.tsbuildinfo
 coverage/
+coverage.xml
 .coverage
