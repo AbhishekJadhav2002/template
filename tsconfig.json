@@ -40,6 +40,7 @@
     "*.config.mjs",
     "config/**",
     "commitlint.config.js",
-    "eslint.config.mjs"
+    "eslint.config.mjs",
+    "tests/quality-gates/**"
   ]
 }

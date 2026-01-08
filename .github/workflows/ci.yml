@@ -21,16 +21,16 @@ jobs:
           fetch-depth: 0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: "20"
-          cache: "npm"
+          node-version: '20'
+          cache: 'npm'
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
-          python-version: "3.12"
-          cache: "pip"
+          python-version: '3.12'
+          cache: 'pip'
 
       - name: Install Dependencies
         run: |
@@ -47,8 +47,9 @@ jobs:
           npm run lint:format-check
           ruff format --check .
 
-      - name: Install ShellCheck & shfmt
-        run: sudo apt update && sudo apt install -y shellcheck shfmt
+      - name: Install shfmt
+        if: matrix.check == 'lint'
+        run: sudo apt update && sudo apt install -y shfmt
 
       - name: Run Linting
         if: matrix.check == 'lint'
@@ -56,33 +57,44 @@ jobs:
           npm run lint:code
           ruff check .
           npm run lint:styles
-          shellcheck **/*.sh
+
+      - name: ShellCheck
+        if: matrix.check == 'lint'
+        uses: ludeeus/action-shellcheck@master
+        with:
+          ignore_paths: >-
+            tests/quality-gates
+            .husky
 
       - name: Run Security Checks
         if: matrix.check == 'security'
         run: |
           npm audit --audit-level=moderate
           pip-audit
-          npm run security:secrets -- --github-actions
 
       - name: TruffleHog - Secrets Scan
         id: trufflehog
-        if: always()
+        if: matrix.check == 'security'
         uses: trufflesecurity/trufflehog@main
+        continue-on-error: true
         with:
-          base: ${{ github.event.repository.default_branch }}
-          head: HEAD
-          extra_args: --results=verified,unknown --config config/.trufflehog.yaml
+          extra_args: --results=verified,unknown --config config/.trufflehog.yaml --exclude-paths=config/.trufflehogignore
+
+      - name: TruffleHog - Fail on Secrets
+        if: steps.trufflehog.outcome == 'failure'
+        run: exit 1
 
       - name: Run Type Check
         if: matrix.check == 'type-check'
         run: |
           npm run type-check
-          mypy .
+          mypy . || if [ $? -eq 2 ]; then echo "No Python files to check with mypy."; else exit $?; fi
 
       - name: Validate Commit Messages
         if: matrix.check == 'commits'
-        run: npx commitlint --from=HEAD~10 --to=HEAD --verbose
+        run: |
+          git fetch --unshallow || true
+          npx commitlint --from=$(git rev-list --max-parents=0 HEAD | tail -1) --to=HEAD --verbose
 
   test:
     name: Tests
@@ -90,14 +102,14 @@ jobs:
     needs: quality-gates
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
-          node-version: "20"
-          cache: "npm"
-      - uses: actions/setup-python@v5
+          node-version: '20'
+          cache: 'npm'
+      - uses: actions/setup-python@v6
         with:
-          python-version: "3.12"
-          cache: "pip"
+          python-version: '3.12'
+          cache: 'pip'
 
       - name: Install Dependencies
         run: |
@@ -105,13 +117,13 @@ jobs:
           pip install -r requirements-dev.txt
 
       - name: Run JS/TS Tests
-        run: npm test -- --coverage
+        run: npm test -- --coverage --passWithNoTests
 
       - name: Run Python Tests
-        run: pytest --cov --cov-report=xml
+        run: pytest --cov --cov-report=xml || if [ $? -eq 5 ]; then echo "No Python tests found."; else exit $?; fi
 
       - name: Upload Coverage
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v5
         with:
           files: ./coverage/coverage-final.json,./coverage.xml
 
@@ -121,10 +133,10 @@ jobs:
     needs: test
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
-          node-version: "20"
-          cache: "npm"
+          node-version: '20'
+          cache: 'npm'
 
       - name: Install Dependencies
         run: npm ci

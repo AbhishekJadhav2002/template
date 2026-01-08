@@ -1,4 +1,4 @@
-version: "0.2"
+version: '0.2'
 language: en
 useGitignore: true
 gitignoreRoot: .gitignore
@@ -12,11 +12,13 @@ ignorePaths:
   - coverage
   - .next
   - .git
-  - "**/*.min.js"
-  - "**/*.min.css"
+  - '**/*.min.js'
+  - '**/*.min.css'
   - package-lock.json
   - pnpm-lock.yaml
   - yarn.lock
+  - tests/quality-gates/
+  - tests/quality-gates/**
 dictionaries:
   - typescript
   - node

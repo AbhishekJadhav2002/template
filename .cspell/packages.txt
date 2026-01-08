@@ -2,6 +2,7 @@
 amannn
 ianvs
 koalaman
+ludeeus
 pascalgn
 trufflehogignore
 trufflesecurity

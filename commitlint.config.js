@@ -1,36 +1,32 @@
 module.exports = {
-  extends: ["@commitlint/config-conventional"],
+  extends: ['@commitlint/config-conventional'],
   rules: {
-    "type-enum": [
+    'type-enum': [
       2,
-      "always",
+      'always',
       [
-        "feat", // New feature
-        "fix", // Bug fix
-        "docs", // Documentation only
-        "style", // Code style (formatting, missing semicolons, etc)
-        "refactor", // Code change that neither fixes a bug nor adds a feature
-        "perf", // Performance improvement
-        "test", // Adding or updating tests
-        "build", // Build system or external dependencies
-        "ci", // CI configuration files and scripts
-        "chore", // Other changes that don't modify src or test files
-        "revert", // Revert a previous commit
-      ],
+        'feat', // New feature
+        'fix', // Bug fix
+        'docs', // Documentation only
+        'style', // Code style (formatting, missing semicolons, etc)
+        'refactor', // Code change that neither fixes a bug nor adds a feature
+        'perf', // Performance improvement
+        'test', // Adding or updating tests
+        'build', // Build system or external dependencies
+        'ci', // CI configuration files and scripts
+        'chore', // Other changes that don't modify src or test files
+        'revert' // Revert a previous commit
+      ]
     ],
-    "type-case": [2, "always", "lower-case"],
-    "type-empty": [2, "never"],
-    "scope-case": [2, "always", "lower-case"],
-    "subject-empty": [2, "never"],
-    "subject-full-stop": [2, "never", "."],
-    "subject-case": [
-      2,
-      "never",
-      ["sentence-case", "start-case", "pascal-case", "upper-case"],
-    ],
-    "header-max-length": [2, "always", 100],
-    "body-leading-blank": [2, "always"],
-    "body-max-line-length": [2, "always", 200],
-    "footer-leading-blank": [2, "always"],
-  },
-};
+    'type-case': [2, 'always', 'lower-case'],
+    'type-empty': [2, 'never'],
+    'scope-case': [2, 'always', 'lower-case'],
+    'subject-empty': [2, 'never'],
+    'subject-full-stop': [2, 'never', '.'],
+    'subject-case': [2, 'never', ['sentence-case', 'start-case', 'pascal-case', 'upper-case']],
+    'header-max-length': [2, 'always', 100],
+    'body-leading-blank': [2, 'always'],
+    'body-max-line-length': [2, 'always', 200],
+    'footer-leading-blank': [2, 'always']
+  }
+}
