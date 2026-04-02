@@ -123,7 +123,7 @@ jobs:
         run: pytest --cov --cov-report=xml || if [ $? -eq 5 ]; then echo "No Python tests found."; else exit $?; fi
 
       - name: Upload Coverage
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v6
         with:
           files: ./coverage/coverage-final.json,./coverage.xml
 
